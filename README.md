@@ -35,17 +35,17 @@ To write and execute Assembly Language Programs to perform arithmetic operations
 
 ```asm
 CODE SEGMENT
-ASSUME CS: CODE, DS: CODE
+ASSUME CS:CODE, DS:CODE
 ORG 1000H
+MOV SI,1200H
+MOV AX,[SI]
+MOV BX,[SI+02H]
 MOV CL,00H
-MOV AX,1234H
-MOV BX,124H
 ADD AX,BX
 JNC L1
 INC CL
-L1:MOV SI,1200H
-MOV [SI], AX
-MOV [SI+2], CL
+L1:MOV [SI+04H],AX
+MOV [SI+06H],CL
 MOV AH,4CH
 INT 21H
 CODE ENDS
@@ -56,20 +56,20 @@ END
 
 | MEMORY LOCATION (INPUT) | MEMORY LOCATION (OUTPUT) |
 | ----------------------- | ------------------------ |
-|       1201:34           |         68:1205
-|       1202:12           |         00:1206
-|       1203:34           |         c4:1207
+|       1200🔢       01         12
+
+|         1200                    |
+
+
+<img width="641" height="437" alt="Screenshot 2026-02-04 112225" src="https://github.com/user-attachments/assets/aaa363a5-1461-4cf3-9afb-544f2ce885ac" />
 
 #### Manual Calculations
-<img width="1541" height="969" alt="image" src="https://github.com/user-attachments/assets/78602c1d-a50f-4130-9662-d5f94f3e8381" />
 
+(Add your calculation here)
 
 ---
 
 ## OUTPUT IMAGE FROM MASM SOFTWARE
-<img width="801" height="508" alt="image" src="https://github.com/user-attachments/assets/3e017090-6938-450b-af0f-9079a3eefaca" />
-
-
 
 ## 2. SUBTRACTION
 
@@ -91,15 +91,16 @@ END
 CODE SEGMENT
 ASSUME CS: CODE, DS: CODE
 ORG 1000H
+MOV SI,2000H
 MOV CL,00H
-MOV AX,1234H
-MOV BX,124H
+MOV AX,[SI]
+MOV BX,[SI+02H]
 SUB AX,BX
 JNC L1
 INC CL
-L1:MOV SI,1200H
-MOV [SI], AX
-MOV [SI+2], CL
+L1:
+MOV [SI+04H],AX
+MOV [SI+06H],CL
 MOV AH,4CH
 INT 21H
 CODE ENDS
@@ -108,26 +109,22 @@ END
 
 
 #### Output Table
+
 | MEMORY LOCATION (INPUT) | MEMORY LOCATION (OUTPUT) |
 | ----------------------- | ------------------------ |
-|       1201:34           |         68:1205
-|       1202:12           |         00:1206
-|       1203:34           |         c4:1207
+|                         |                          |
 
+
+<img width="638" height="429" alt="image" src="https://github.com/user-attachments/assets/5ab070c0-1e2a-426b-95dc-78d0da9b6ac3" />
 
 #### Manual Calculations
 
-<img width="1600" height="1075" alt="image" src="https://github.com/user-attachments/assets/11e28e3c-c8ff-49cb-9ef4-a070648c3c20" />
-
+(Add your calculation here)
 
 ---
 
 
 ## OUTPUT SCREEN FROM MASM SOFTWARE
-<img width="812" height="500" alt="image" src="https://github.com/user-attachments/assets/effcdb1e-81dd-4f5c-b8a4-0fe573c5dc1a" />
-
-
-
 
 ## 3. MULTIPLICATION
 
@@ -167,19 +164,18 @@ END
 
 | MEMORY LOCATION (INPUT) | MEMORY LOCATION (OUTPUT) |
 | ----------------------- | ------------------------ |
-|         1201:34         |      68:1205             |
-|         1202:12         |      00:1206
-|         1203:34         |      c4:1207
-#### Manual Calculations
-<img width="1009" height="567" alt="image" src="https://github.com/user-attachments/assets/dff2b353-08fc-474f-93e3-f138cfdc9337" />
+|                         |                          |
 
+
+<img width="646" height="436" alt="image" src="https://github.com/user-attachments/assets/5db9e6ef-1446-4db5-9343-9ef92bb04c74" />
+
+#### Manual Calculations
+
+(Add your calculation here)
 
 ---
 
 ## OUTPUT SCREEN FROM MASM SOFTWARE
-<img width="808" height="510" alt="image" src="https://github.com/user-attachments/assets/991ca36e-801d-409b-93c2-b2b754f023a5" />
-
-
 
 ## 4. DIVISION
 
@@ -216,23 +212,23 @@ END
 
 | MEMORY LOCATION (INPUT) | MEMORY LOCATION (OUTPUT) |
 | ----------------------- | ------------------------ |
-|         1201:34         |      68:1205             |
-|         1202:12         |      00:1206
-|         1203:34         |      c4:1207
+|                         |                          |
+
+
+
+<img width="639" height="427" alt="image" src="https://github.com/user-attachments/assets/1c739ccc-fb2e-469d-a0b9-498c5ec1d33c" />
+
 #### Manual Calculations
-<img width="1027" height="560" alt="image" src="https://github.com/user-attachments/assets/11656504-6710-416f-9bd0-40dd3c2a74fd" />
 
-
+(Add your calculation here)
 
 ---
 ## OUTPUT FROM MASM SOFTWARE
-<img width="805" height="492" alt="image" src="https://github.com/user-attachments/assets/bc7662ad-d62e-4a6f-98bc-b0c7aba96b4a" />
-
-
 
 
 
 ## RESULT
 
 Thus, the Assembly Language Programs for 8086 to perform arithmetic operations (Addition, Subtraction, Multiplication, and Division) using both direct and indirect methods were successfully written and executed using MASM.
+
 
